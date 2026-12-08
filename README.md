@@ -1,117 +1,129 @@
-# TrguiNG
-**Remote GUI for Transmission torrent daemon**
+# TrguiNG — русская версия
 
-![GitHub release](https://img.shields.io/github/v/release/OpenScopeProject/TrguiNG)
-![Downloads](https://img.shields.io/github/downloads/OpenScopeProject/TrguiNG/total)
-![Lint status](https://img.shields.io/github/actions/workflow/status/OpenScopeProject/TrguiNG/lint.yml?label=Lint&event=push)
+**Графический интерфейс для удалённого управления демоном Transmission**
 
-![logo](https://i.imgur.com/QdgMWwW.png)
+![Последний релиз](https://img.shields.io/github/v/release/Alevpi/TrguiNG-RU)
+![Загрузки](https://img.shields.io/github/downloads/Alevpi/TrguiNG-RU/total)
+![Проверка кода](https://img.shields.io/github/actions/workflow/status/Alevpi/TrguiNG-RU/lint.yml?label=Lint&event=push)
 
-`TrguiNG` is a rewrite of [transgui](https://github.com/transmission-remote-gui/transgui)
-project using [tauri](https://tauri.app).
-Frontend is written in typescript with [react.js](https://react.dev/) and
-[mantine](https://mantine.dev/) library. Backend for the app is written in
-[rust](https://www.rust-lang.org/).
+![Логотип TrguiNG](https://i.imgur.com/QdgMWwW.png)
 
-You can use this program in 2 ways: as a native Windows/Linux/Mac app and as a web gui
-served by transmission itself by setting `$TRANSMISSION_WEB_HOME` environment variable
-to point to TrguiNG web assets.
+**TrguiNG-RU** — неофициальная русифицированная версия [TrguiNG](https://github.com/OpenScopeProject/TrguiNG), приложения для удалённого управления торрент-клиентом [Transmission](https://transmissionbt.com/).
 
-There are screenshots of the app available on the
-[project wiki](https://github.com/openscopeproject/TrguiNG/wiki).
+В этой версии переведён на русский язык пользовательский интерфейс. Основа приложения и его функциональность сохранены. Оригинальный проект является переписанной версией [transgui](https://github.com/transmission-remote-gui/transgui) и использует [Tauri](https://tauri.app/).
 
-Some differentiating features:
+Интерфейс разработан на TypeScript с использованием [React](https://react.dev/) и библиотеки [Mantine](https://mantine.dev/). Серверная часть написана на [Rust](https://www.rust-lang.org/).
 
-* Multi tabbed interface for concurrent server connections (native app only)
-* Torrent creation with fast multi threaded hashing (native app only)
-* Powerful torrent filtering options
-* Latest transmission features support: labels, bandwidth groups, sequential download
-* Dark and white theme
+Приложение можно использовать двумя способами:
 
-Planned:
+- **Как настольную программу** для Windows, Linux и macOS.
+- **Как веб-интерфейс Transmission** — для этого нужно указать путь к веб-файлам TrguiNG в переменной окружения `TRANSMISSION_WEB_HOME`.
 
-* Better bandwidth groups support when API is ready (https://github.com/transmission/transmission/issues/5455)
+Скриншоты оригинального приложения доступны в [Wiki проекта](https://github.com/OpenScopeProject/TrguiNG/wiki).
 
-Transmission v2.40 or later is required.
+## Возможности
 
-## Downloads
+- Работа с несколькими серверами одновременно в отдельных вкладках (только в настольной версии).
+- Создание торрент-файлов с быстрым многопоточным вычислением хешей (только в настольной версии).
+- Гибкая фильтрация торрентов.
+- Поддержка современных возможностей Transmission: меток, групп пропускной способности и последовательной загрузки.
+- Светлая и тёмная темы оформления.
+- Русифицированный пользовательский интерфейс.
 
-You can get the latest release from the
-[releases page](https://github.com/openscopeproject/TrguiNG/releases).
+Для работы требуется Transmission версии 2.40 или новее.
 
-Weekly builds of current development version are available from github
-[build workflows](https://github.com/openscopeproject/TrguiNG/actions/workflows/build.yml).
-Pick the latest successful run and scroll down to the artifacts section.
+## Скачать
 
-## Compiling
+**[Скачать TrguiNG-RU — последнюю версию](https://github.com/Alevpi/TrguiNG-RU/releases/latest)**
 
-Prerequisites:
-- [Node.js 20](https://nodejs.org/) or later
-- [rust 1.92](https://www.rust-lang.org/) or later
-- Geoip lookup database in mmdb format, put it in `src-tauri`
-   ```
-   wget -nv -O src-tauri/dbip.mmdb "https://github.com/openscopeproject/TrguiNG/releases/latest/download/dbip.mmdb"
-   ```
-   You can get latest db from [db-ip.com](https://db-ip.com/db/download/ip-to-country-lite).
+В разделе релизов публикуются готовые установщики для Windows:
 
-To compile simply run
+- **EXE (NSIS)** — стандартный установщик Windows.
+- **MSI** — пакет для Windows Installer.
 
-```
-$ npm install
-$ npm run build
+Исходный код и оригинальный проект: [OpenScopeProject/TrguiNG](https://github.com/OpenScopeProject/TrguiNG).
+
+## Сборка из исходного кода
+
+### Необходимые компоненты
+
+- [Node.js 20](https://nodejs.org/) или новее.
+- [Rust 1.92](https://www.rust-lang.org/) или новее.
+- База данных GeoIP в формате MMDB, размещённая в каталоге `src-tauri`.
+
+Загрузить базу данных можно командой:
+
+```bash
+wget -nv -O src-tauri/dbip.mmdb "https://github.com/openscopeproject/TrguiNG/releases/latest/download/dbip.mmdb"
 ```
 
-This will generate optimized bundle in `dist` and a release binary in `src-tauri/target/release` folder.
-Also installer package will be available in `src-tauri/target/release/bundle/...`.
+Также актуальная база доступна на сайте [DB-IP](https://db-ip.com/db/download/ip-to-country-lite).
 
-The binary is statically linked and embeds all necessary assets except for the geoip database.
-It is completely self sufficient and can be used as a portable executable but for geoip lookup to work you
-need to install the app with provided installer.
+### Сборка приложения
 
-For development run in parallel
+Установите зависимости и запустите сборку:
 
-```
-$ npm run webpack-serve
-$ npm run tauri-dev
+```bash
+npm install
+npm run build
 ```
 
-Webpack will automatically watch changes in `src/` and refresh the app view, tauri will watch changes
-in `src-tauri/` and rebuild/restart the app as needed.
+Оптимизированная веб-сборка будет создана в каталоге `dist`, а исполняемый файл — в `src-tauri/target/release`. Установочные пакеты будут находиться в `src-tauri/target/release/bundle/...`.
 
-## How to use TrguiNG as a web interface
+Исполняемый файл содержит необходимые ресурсы приложения, за исключением базы данных GeoIP. Его можно использовать как переносимую программу, однако для работы GeoIP рекомендуется установить приложение с помощью установщика.
 
-Transmission supports custom web interfaces, all you have to do is run the daemon with
-`$TRANSMISSION_WEB_HOME` variable pointing to the web assets that transmissinon will serve
-over it's `.../transmission/web/` endpoint.
+### Режим разработки
 
-Example steps for debian:
-1. Download latest `trguing-web-xxxx.zip` zip from [releases](https://github.com/openscopeproject/TrguiNG/releases)
-   page.
-2. Unpack it anywhere, make sure that the user transmission runs under (by default `debian-transmission`)
-   has read permissions.
-3. Edit transmission daemon systemd unit file `/etc/systemd/system/multi-user.target.wants/transmission-daemon.service`
-   and add following to `[Service]` section:
-   ```
+Для запуска режима разработки выполните команды в двух отдельных терминалах:
+
+```bash
+npm run webpack-serve
+npm run tauri-dev
+```
+
+Webpack будет отслеживать изменения в каталоге `src/` и обновлять интерфейс. Tauri будет отслеживать изменения в `src-tauri/` и при необходимости пересобирать и перезапускать приложение.
+
+## Использование TrguiNG как веб-интерфейса Transmission
+
+Transmission поддерживает пользовательские веб-интерфейсы. Чтобы использовать TrguiNG, запустите демон Transmission с переменной окружения `TRANSMISSION_WEB_HOME`, указывающей на каталог с веб-файлами интерфейса. Transmission будет отдавать их через адрес `.../transmission/web/`.
+
+### Пример настройки в Debian
+
+1. Скачайте последний архив `trguing-web-xxxx.zip` со страницы [релизов оригинального проекта](https://github.com/OpenScopeProject/TrguiNG/releases).
+2. Распакуйте архив в удобный каталог. Убедитесь, что у пользователя, от имени которого работает Transmission (по умолчанию `debian-transmission`), есть права на чтение файлов.
+3. Откройте systemd-файл службы Transmission: `/etc/systemd/system/multi-user.target.wants/transmission-daemon.service`.
+4. Добавьте в секцию `[Service]` следующую строку:
+
+   ```ini
    Environment=TRANSMISSION_WEB_HOME=/path/to/extracted/trguing/zip
    ```
-4. Reload the unit file with `sudo systemctl daemon-reload`
-   and restart the service `sudo systemctl restart transmission-daemon`
 
-> [!NOTE]
-> On systems that use software such as [AppArmor](https://en.wikipedia.org/wiki/AppArmor) or [SELinux](https://en.wikipedia.org/wiki/SELinux), you may need to extend the existing `transmission-daemon` security profile or add a new one so the Transmission daemon can read the TrguiNG asset files.
->
-> An example with AppArmor on Ubuntu Server is below:
-> ```
-> # /etc/apparmor.d/local/transmission-daemon
->
-> /path/to/extracted/trguing/zip/ r,
-> /path/to/extracted/trguing/zip/** r,
-> ```
->
-> Then reload the Transmission configuration:
-> ```
-> apparmor_parser -r /etc/apparmor.d/transmission
-> ```
+5. Перезагрузите конфигурацию systemd и перезапустите службу:
 
-## License
-Project is distributed under GNU Affero General Public License v3, see `LICENSE.txt` for details.
+   ```bash
+   sudo systemctl daemon-reload
+   sudo systemctl restart transmission-daemon
+   ```
+
+### AppArmor и SELinux
+
+В системах с AppArmor или SELinux может потребоваться дополнить существующий профиль безопасности `transmission-daemon` или создать новый, чтобы разрешить демону чтение файлов TrguiNG.
+
+Пример для AppArmor в Ubuntu Server. Добавьте в файл `/etc/apparmor.d/local/transmission-daemon`:
+
+```
+/path/to/extracted/trguing/zip/ r,
+/path/to/extracted/trguing/zip/** r,
+```
+
+Затем перезагрузите профиль:
+
+```bash
+apparmor_parser -r /etc/apparmor.d/transmission
+```
+
+## Лицензия
+
+Оригинальный проект распространяется на условиях **GNU Affero General Public License v3 (AGPL-3.0)**. Подробности приведены в файле `LICENSE.txt`.
+
+TrguiNG-RU — неофициальная русификация оригинального проекта. Права на оригинальный код принадлежат его авторам.
