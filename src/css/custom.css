@@ -1,0 +1,149 @@
+/**
+ * TrguiNG - next gen remote GUI for transmission torrent daemon
+ * Copyright (C) 2023  qu1ck (mail at qu1ck.org)
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+html {
+    font-size: var(--font-size, 1em);
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    color: var(--body-color, var(--mantine-color-text));
+    background-color: var(--body-bg-color, var(--mantine-color-body));
+}
+
+svg,
+img {
+    vertical-align: middle;
+}
+
+svg:not(:root) {
+    overflow: visible;
+}
+
+.icon-container {
+    flex-shrink: 0;
+    display: contents;
+}
+
+.split-horizontal {
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+}
+
+.split-vertical {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.gutter {
+    background-repeat: no-repeat;
+    background-position: 50%;
+}
+
+.gutter.gutter-horizontal {
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAeCAYAAADkftS9AAAAIklEQVQoU2M4c+bMfxAGAgYYmwGrIIiDjrELjpo5aiZeMwF+yNnOs5KSvgAAAABJRU5ErkJggg==');
+    cursor: col-resize;
+}
+
+.gutter.gutter-vertical {
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAFAQMAAABo7865AAAABlBMVEVHcEzMzMzyAv2sAAAAAXRSTlMAQObYZgAAABBJREFUeF5jOAMEEAIEEFwAn3kMwcB6I2AAAAAASUVORK5CYII=');
+    cursor: row-resize;
+}
+
+::-webkit-scrollbar {
+    width: 0.75em;
+    height: 0.75em;
+}
+
+::-webkit-scrollbar-track {
+    background-color: light-dark(
+        alpha(var(--mantine-color-gray-5), 0.4),
+        alpha(var(--mantine-color-gray-7), 0.4)
+    );
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: light-dark(
+        var(--mantine-color-gray-5),
+        var(--mantine-color-gray-7)
+    );
+    border-radius: 0.375em;
+    min-height: 3rem;
+    min-width: 3rem;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--mantine-color-gray-6);
+    border: 1px solid #77777744;
+}
+
+::-webkit-scrollbar-corner {
+    background-color: light-dark(
+        alpha(var(--mantine-color-gray-5), 0.5),
+        alpha(var(--mantine-color-gray-7), 0.5)
+    );
+}
+
+.scrollable {
+    position: relative;
+    overflow: auto;
+    height: 100%;
+    width: 100%;
+}
+
+.scrollable > * {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+}
+
+.statusbar > * {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.filters > * {
+    border-width: 0px 0px 1px 0px;
+    border-style: solid;
+    border-color: #999;
+    cursor: pointer;
+}
+
+.selected {
+    background-color: rgb(50, 80, 170);
+    color: white;
+}
+
+.list-delete-icon {
+    height: initial;
+    width: initial;
+    min-height: initial;
+    min-width: initial;
+    display: none;
+}
+
+.mantine-Menu-item:hover .list-delete-icon {
+    display: block;
+}

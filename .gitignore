@@ -1,0 +1,12 @@
+node_modules
+dist
+.vscode
+.idea
+webpack-report.html
+tests/manual.torrent
+*bkp
+src/build
+.DS_Store
+*.mmdb
+
+src-tauri/target/
